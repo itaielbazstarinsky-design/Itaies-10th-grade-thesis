@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Thesis | Student Portfolio Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0c1728;
+      --panel: rgba(12, 22, 39, 0.84);
+      --panel-strong: #0f1c31;
+      --line: rgba(255,255,255,.08);
+      --line-2: rgba(255,255,255,.12);
+      --text: #eef4ff;
+      --muted: #8fa1bf;
+      --blue: #55a3ff;
+      --blue-2: #2f71ff;
+      --green: #27d07d;
+      --red: #ff5d73;
+      --gold: #f7c45d;
+      --shadow: 0 18px 50px rgba(0,0,0,.34);
+      --radius: 24px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(47,113,255,.20), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(39,208,125,.14), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(85,163,255,.12), transparent 28%),
+        linear-gradient(180deg, #06101b 0%, #091321 26%, #08111f 100%);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .shell { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 12, 22, .68);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px rgba(47,113,255,.28);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -.03em;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 999px;
+      transition: .18s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    .hero {
+      padding: 42px 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side,
+    .panel,
+    .figure,
+    .timeline-card,
+    .company-card,
+    .takeaway,
+    .reflection,
+    .dashboard-table {
+      background: linear-gradient(180deg, rgba(15,28,49,.92), rgba(10,20,36,.84));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-main {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(85,163,255,.18), transparent 62%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: .77rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.7rem, 5.5vw, 5rem);
+      max-width: 10ch;
+    }
+
+    .hero-main p {
+      margin: 18px 0 0;
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: .18s ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: white;
+      box-shadow: 0 14px 30px rgba(47,113,255,.25);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--line-2);
+      color: #d4e4ff;
+      background: rgba(255,255,255,.03);
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .hero-stats {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.03);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      font-family: "Space Grotesk", Inter, sans-serif;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 4px;
+    }
+
+    .hero-side {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tiny-chart {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.06);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      overflow: hidden;
+    }
+
+    .tiny-chart::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 100% 34px, 34px 100%;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: relative;
+      height: 110px;
+      margin-top: 18px;
+    }
+
+    .spark svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .spark-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spark-meta span { color: var(--muted); font-size: .86rem; }
+    .spark-meta strong { font-size: 1.35rem; font-family: "Space Grotesk", Inter, sans-serif; }
+
+    .mini-note {
+      display: grid;
+      gap: 6px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .mini-note p { margin: 0; color: var(--muted); }
+
+    section { padding: 24px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-head span {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .83rem;
+      font-weight: 700;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.07);
+      color: #dbe8ff;
+    }
+
+    .callout {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(85,163,255,.22);
+      background: linear-gradient(180deg, rgba(85,163,255,.12), rgba(85,163,255,.04));
+      color: #ddecff;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: .94fr 1.06fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .dashboard-table {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      vertical-align: top;
+    }
+
+    th {
+      color: #cfe0ff;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+
+    .ticker {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(85,163,255,.12);
+      color: #b6d2ff;
+      font-weight: 800;
+      font-size: .76rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pending {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .reason-tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(39,208,125,.11);
+      color: #bff6da;
+      font-size: .76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .dashboard-side {
+      display: grid;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .avoid-grid,
+      .company-grid,
+      .gallery-grid,
+      .takeaway-grid,
+      .focus-grid { grid-template-columns: 1fr; }
+    }
+
+    .focus-grid,
+    .company-grid,
+    .takeaway-grid,
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .company-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .timeline-list {
+      display: grid;
+      gap: 16px;
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(85,163,255,.9), rgba(85,163,255,.06));
+    }
+
+    .timeline-card {
+      position: relative;
+      margin-left: 56px;
+      padding: 20px 22px 20px 24px;
+    }
+
+    .timeline-card::before {
+      content: attr(data-step);
+      position: absolute;
+      left: -56px;
+      top: 18px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      box-shadow: 0 10px 25px rgba(47,113,255,.24);
+    }
+
+    .timeline-card p,
+    .panel p,
+    .company-card p,
+    .takeaway p,
+    .reflection p,
+    .figure p,
+    .dashboard-side p {
+      color: var(--muted);
+      margin: 12px 0 0;
+    }
+
+    .timeline-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-block {
+      padding: 12px 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.03);
+    }
+
+    .meta-block strong {
+      display: block;
+      font-size: .88rem;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .company-card,
+    .takeaway,
+    .figure,
+    .reflection {
+      padding: 20px;
+    }
+
+    .company-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .company-card ul,
+    .takeaway ul,
+    .reflection ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .company-card li,
+    .takeaway li,
+    .reflection li { margin-top: 8px; }
+
+    .gallery-grid img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #08101d;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .figure-body { padding-top: 16px; }
+
+    .footnote {
+      margin-top: 14px;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 26px 0 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .summary-grid,
+      .dashboard,
+      .company-grid,
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner { flex-direction: column; align-items: start; }
+      .hero-main, .hero-side, .panel, .figure, .company-card, .takeaway, .reflection, .dashboard-table { padding: 18px; }
+      .focus-grid, .takeaway-grid, .timeline-meta { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .timeline-list::before { left: 18px; }
+      .timeline-card { margin-left: 46px; padding: 18px; }
+      .timeline-card::before { left: -46px; width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">↗</div>
+        <div class="brand-copy">
+          <strong>Market Thesis</strong>
+          <span>student-built stock portfolio website</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#story">Story</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#portfolio">Companies</a>
+        
+        <a href="#takeaways">Takeaways</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview">
+      <div class="hero-main">
+        <div class="eyebrow">Itai Elbaz Starinsky | 10th grade thesis</div>
+        <div class="eyebrow" style="margin-top:8px;">Finance project • AI • cyber • politics</div>
+        <h1>My Stock Market Project</h1>
+        <p>
+          For this project, I wanted to do more than just define the stock market. I built my own small portfolio, explained why I picked each stock, and looked at how AI, cybersecurity, and politics can change prices.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#dashboard">View portfolio dashboard</a>
+          
+        <div class="hero-stats">
+          <div class="metric"><strong>5</strong><span>companies selected</span></div>
+          <div class="metric"><strong>3</strong><span>core themes tested</span></div>
+          <div class="metric"><strong>$41.92</strong><span>halfway profit</span></div>
+          <div class="metric"><strong>$102.39</strong><span>current profit</span></div>
+          <div class="metric"><strong>1</strong><span>main idea behind the project</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="tiny-chart">
+          <div class="spark-meta">
+            <div>
+              <span>Project focus</span>
+              <strong>Growth vs. risk</strong>
+            </div>
+            <span class="reason-tag">Project site</span>
+          </div>
+          <div class="spark" aria-hidden="true">
+            <svg viewBox="0 0 300 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lineGrad" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#55a3ff" />
+                  <stop offset="100%" stop-color="#27d07d" />
+                </linearGradient>
+              </defs>
+              <polyline fill="none" stroke="url(#lineGrad)" stroke-width="4" points="0,92 25,84 48,86 69,67 92,72 115,58 138,61 160,44 186,49 210,34 240,38 270,24 300,18" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="mini-note">
+          <h3>Why this feels different</h3>
+          <p>This project is built like a mini investment case, not just a definition sheet. Every section connects to a later decision.</p>
+        </div>
+
+        <div class="mini-note">
+          <h3></p>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <div class="summary-grid">
+        <article class="panel">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <span>Thesis</span>
+              <h2 style="font-size:2rem;">What this project argues</h2>
+            </div>
+          </div>
+          <p>
+            The stock market is not just a place where numbers rise and fall. It reacts to innovation, fear, demand, policy, and confidence. My portfolio was built to show that those forces can be observed through real companies rather than just described in theory.
+          </p>
+          <div class="pill-row">
+            <div class="pill">AI adoption</div>
+            <div class="pill">Cyber defense demand</div>
+            <div class="pill">Election and tariff pressure</div>
+            <div class="pill">Investor psychology</div>
+          </div>
+          <div class="callout">
+            Best reading strategy: start with the story section, then jump to the dashboard and company cards to see how the thesis turns into actual stock choices.
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <span>Quick read</span>
+              <h2 style="font-size:2rem;">What stands out most</h2>
+            </div>
+          </div>
+          <div class="focus-grid">
+            <div class="mini-note">
+              <h3>Strongest theme</h3>
+              <p>AI and cybersecurity shape almost every pick.</p>
+            </div>
+            <div class="mini-note">
+              <h3>Most convincing stock</h3>
+              <p>Palantir, because it connects AI, defense, and government demand.</p>
+            </div>
+            <div class="mini-note">
+              <h3>Most useful example</h3>
+              <p>Tesla, as a case of politics influencing price action.</p>
+            </div>
+            <div class="mini-note">
+              <h3>Best reflection</h3>
+              <p>Early gains matter less than whether the thesis behind them makes sense.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="section-head">
+        <div>
+          <span>In order</span>
+          <h2>Project summary</h2>
+        </div>
+        
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-card" data-step="1">
+          <h3>Starting with the definition</h3>
+          <p>The project begins by explaining the stock market in simple language: investors buy small pieces of companies, and the value of those pieces changes as the companies and the market change.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Core idea</strong>Ownership is split into shares that can be bought and sold.</div>
+            <div class="meta-block"><strong>Helpful analogy</strong>It works a bit like Shark Tank, except ownership is divided into much smaller pieces.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="2">
+          <h3>Explaining why the market exists</h3>
+          <p>Next, I explained why the market exists. It helps companies raise money, gives investors a chance to grow their money, and can show how people feel about the economy.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>For companies</strong>Access to capital for expansion, hiring, and product development.</div>
+            <div class="meta-block"><strong>For investors</strong>A way to take manageable positions in companies they believe in.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="3">
+          <h3>Breaking down the mechanics</h3>
+          <p>Once the definition is clear, the project explains exchanges, brokers, supply and demand, and the basic rule that investors earn money when shares rise and lose money when shares fall.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Exchanges used</strong>NASDAQ and NYSE are presented as the best-known examples.</div>
+            <div class="meta-block"><strong>Important nuance</strong>A higher stock price does not automatically mean a better company.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="4">
+          <h3>Moving from theory into research</h3>
+          <p>After the core ideas are explained, the project starts reading charts, identifying patterns, and asking a better question: which companies are worth tracking if the thesis is really true?</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Shift in focus</strong>Definitions stop being the endpoint and become the setup for a real experiment.</div>
+            <div class="meta-block"><strong>Project move</strong>Graphs and price movement begin to matter more than textbook wording.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="5">
+          <h3>Adding politics to the argument</h3>
+          <p>The project gets stronger when it connects market movement to politics. Taxes, tariffs, elections, and instability are treated as forces that can affect profits or investor confidence, not just background noise.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Main example</strong>Tesla is used to show how political expectations can move a stock sharply.</div>
+            <div class="meta-block"><strong>Deeper point</strong>Markets react to uncertainty almost as much as they react to earnings.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="6">
+          <h3>Building a themed portfolio</h3>
+          <p>The stock picks are grouped by logic, not by popularity. NVIDIA and Palantir fit the AI thesis. Palo Alto Networks and CrowdStrike fit the cybersecurity thesis. Intel adds a more established technology angle with AI exposure.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Portfolio style</strong>A themed basket built around growth, security, and geopolitical demand.</div>
+            <div class="meta-block"><strong>Why it works</strong>Each stock reinforces one piece of the overall story.</div>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-step="7">
+          <h3>Reflecting on risk and early performance</h3>
+          <p>The final stage becomes more honest and analytical. The portfolio was up around twenty-nine dollars at the midpoint, but the reflection emphasizes that short-term gains do not remove risk. Palantir stood out as the strongest performer.</p>
+          <div class="timeline-meta">
+            <div class="meta-block"><strong>Best performer</strong>Palantir was identified as the biggest winner during the midway check.</div>
+            <div class="meta-block"><strong>Best conclusion</strong>Investing should be responsible because trends can help, but prices can reverse fast.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<section id="dashboard">
+      <div class="section-head">
+        <div>
+          <span>Portfolio dashboard</span>
+          <h2>Stock tracking table</h2>
+        </div>
+        <p>This table shows my starting price for each stock, the current price, and the total profit from the starting point.</p>
+      </div>
+
+      <div class="dashboard">
+        <article class="dashboard-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Ticker</th>
+                <th>Initial price</th>
+                <th>Current price</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NVIDIA</td>
+                <td><span class="ticker">NVDA</span></td>
+                <td>$177.19</td>
+                <td>$198.35</td>
+                <td>+$21.16</td>
+              </tr>
+              <tr>
+                <td>Intel</td>
+                <td><span class="ticker">INTC</span></td>
+                <td>$43.00</td>
+                <td>$68.50</td>
+                <td>+$25.50</td>
+              </tr>
+              <tr>
+                <td>Palo Alto Networks</td>
+                <td><span class="ticker">PANW</span></td>
+                <td>$150.15</td>
+                <td>$166.97</td>
+                <td>+$16.82</td>
+              </tr>
+              <tr>
+                <td>Palantir</td>
+                <td><span class="ticker">PLTR</span></td>
+                <td>$137.19</td>
+                <td>$142.76</td>
+                <td>+$5.57</td>
+              </tr>
+              <tr>
+                <td>CrowdStrike</td>
+                <td><span class="ticker">CRWD</span></td>
+                <td>$384.86</td>
+                <td>$418.20</td>
+                <td>+$33.34</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <div class="dashboard-side">
+          <article class="panel">
+            <h3>Current result</h3>
+            <p><strong>Current profit: $102.39</strong></p>
+            <p>This portfolio is up overall. The strongest gains came from CrowdStrike, Intel, and NVIDIA.</p>
+          </article>
+
+          <article class="panel">
+            <h3>Why this matters</h3>
+            <p>This made the project feel real because I was not only researching stocks. I was actually tracking how the choices performed over time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-head">
+        <div>
+          <span>Company cards</span>
+          <h2>Why each stock belongs here</h2>
+        </div>
+        <p>These cards explain each stock in a simple way.</p>
+      </div>
+
+      <div class="company-grid">
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>NVIDIA</h3>
+              <p>The clearest AI company in the portfolio.</p>
+            </div>
+            <span class="ticker">NVDA</span>
+          </div>
+          <ul>
+            <li>Dominant in AI chips and data center infrastructure.</li>
+            <li>Fits the idea that major innovation can become the market’s strongest story.</li>
+            <li>Acts as the high-conviction AI anchor for the whole portfolio.</li>
+          </ul>
+        </article>
+
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>Intel</h3>
+              <p>A more traditional tech pick with upside potential.</p>
+            </div>
+            <span class="ticker">INTC</span>
+          </div>
+          <ul>
+            <li>Represents manufacturing scale and semiconductor relevance.</li>
+            <li>Adds variety because it is not the same kind of story as NVIDIA.</li>
+            <li>Makes the portfolio feel less like pure hype and more like a mixed thesis.</li>
+          </ul>
+        </article>
+
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>Palo Alto Networks</h3>
+              <p>A long-term cyber defense pick.</p>
+            </div>
+            <span class="ticker">PANW</span>
+          </div>
+          <ul>
+            <li>Cybersecurity becomes more important as attacks become more frequent.</li>
+            <li>Supports the idea that fear and protection can also create demand.</li>
+            <li>Works as a policy and conflict-related stock without being a defense contractor.</li>
+          </ul>
+        </article>
+
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>Palantir</h3>
+              <p>The strongest link between AI and geopolitics.</p>
+            </div>
+            <span class="ticker">PLTR</span>
+          </div>
+          <ul>
+            <li>Combines data analytics, government work, and defense relevance.</li>
+            <li>Matches the project’s focus on intelligence, conflict, and software demand.</li>
+            <li>It was also identified as the biggest early winner in the portfolio.</li>
+          </ul>
+        </article>
+
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>CrowdStrike</h3>
+              <p>A second cyber pick that reinforces the larger thesis.</p>
+            </div>
+            <span class="ticker">CRWD</span>
+          </div>
+          <ul>
+            <li>Protects businesses, governments, and infrastructure from digital threats.</li>
+            <li>Shows that cyber was important enough to justify more than one company.</li>
+            <li>Strengthens the part of the project tied to infrastructure and resilience.</li>
+          </ul>
+        </article>
+
+        <article class="company-card">
+          <div class="company-top">
+            <div>
+              <h3>Portfolio logic</h3>
+              <p>The basket is built around a theme, not a sector label.</p>
+            </div>
+            <span class="ticker">Strategy</span>
+          </div>
+          <ul>
+            <li>AI creates the growth argument.</li>
+            <li>Cybersecurity creates the protection argument.</li>
+            <li>Politics and conflict create the volatility argument.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="avoided">
+      <div class="section-head">
+        <div>
+          <span>Popular stocks I did not choose</span>
+          <h2>Popular stocks I did not choose</h2>
+        </div>
+        <p>I wanted my portfolio to stay focused, so I left out some popular stocks even though they are well known.</p>
+      </div>
+
+      <div class="avoid-grid">
+        <article class="avoid-card">
+          <div class="company-top">
+            <div>
+              <h3>Tesla</h3>
+              <p>I used Tesla as an example, not as a pick.</p>
+            </div>
+            <span class="ticker">TSLA</span>
+          </div>
+          <p>Tesla is a very popular stock, but it can go up and down a lot. Politics, public opinion, tariffs, and world events can all affect it really fast. For this project, I wanted stocks that matched my themes more clearly and felt more stable.</p>
+        </article>
+
+        <article class="avoid-card">
+          <div class="company-top">
+            <div>
+              <h3>Apple</h3>
+              <p>A strong company, but not central to my project idea.</p>
+            </div>
+            <span class="ticker">AAPL</span>
+          </div>
+          <p>Apple is a huge company, but my project was mostly about AI, cybersecurity, and defense-related demand. Apple matters a lot in the market, but it did not fit my main idea as directly as NVIDIA, Palantir, or the cybersecurity stocks.</p>
+        </article>
+
+        <article class="avoid-card">
+          <div class="company-top">
+            <div>
+              <h3>Microsoft and Amazon</h3>
+              <p>Both are major stocks, but I kept the list focused.</p>
+            </div>
+            <span class="ticker">MSFT • AMZN</span>
+          </div>
+          <p>Microsoft and Amazon are both important in AI and cloud computing, but I did not want my portfolio to get too broad. I wanted each stock to have a clear role, so I kept the list smaller and easier to explain.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <div class="section-head">
+        <div>
+          <span>Challenges</span>
+          <h2>What made this project hard</h2>
+        </div>
+        <p>This project was harder than it first looked because the market changed quickly while I was tracking it.</p>
+      </div>
+
+      <div class="takeaway-grid">
+        <article class="takeaway">
+          <h3>Very unpredictable market</h3>
+          <p>The stock market was very unpredictable during this project. Prices moved fast, which made it harder to know whether a stock was rising because of a real trend or just short-term excitement.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>War and world events</h3>
+          <p>A war had just started, so global events were affecting prices in real time. That made the project more interesting, but it also made the market harder to read because news could suddenly change investor reactions.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>Picking the right stocks</h3>
+          <p>It was challenging to choose stocks that were both popular and connected clearly to my main ideas. I wanted each choice to make sense, not just be a famous company.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>Separating trend from hype</h3>
+          <p>Another challenge was figuring out whether a stock matched a long-term trend like AI or cybersecurity, or whether it was just getting attention for a short time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="takeaways">
+      <div class="section-head">
+        <div>
+          <span>Final ideas</span>
+          <h2>What I learned</h2>
+        </div>
+        <p>The main point of this project is not just learning vocabulary. It is understanding why stock prices move in real life.</p>
+      </div>
+
+      <div class="takeaway-grid">
+        <article class="takeaway">
+          <h3>The market reacts to events</h3>
+          <p>Prices move because people react to innovation, fear, confidence, and uncertainty. The market is not random, but it can change fast.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>A clear reason matters</h3>
+          <p>The project is stronger when every stock has a clear reason behind it. That makes the portfolio feel planned instead of random.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>Politics affects the market</h3>
+          <p>Taxes, tariffs, elections, and instability can matter just as much as company performance because they change profit expectations and investor confidence.</p>
+        </article>
+
+        <article class="takeaway">
+          <h3>Profit is not the only point</h3>
+          <p>The halfway profit was useful, but the bigger lesson was learning which ideas were actually helping the portfolio and what risks were still there.</p>
+        </article>
+      </div>
+
+      <article class="reflection" style="margin-top:18px;">
+        <h3>Final reflection</h3>
+        <p>
+          In order, the project goes from the definition of the stock market, to why it exists, to how it works, to politics, to my portfolio, and finally to my reflection. My main conclusion is that the stock market is not just numbers on a screen. It reacts to what people think the future will look like.
+        </p>
+        <ul>
+          <li>The educational strength comes from linking simple finance ideas to real companies and real events.</li>
+          <li>The strongest individual pick in the project was Palantir.</li>
+          <li>The broadest recurring theme across the site is the rise of AI and cybersecurity.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
